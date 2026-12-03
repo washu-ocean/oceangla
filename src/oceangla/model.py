@@ -1977,7 +1977,7 @@ def get_assumed_factorial_anova_contrasts_img_and_design_df(
     for group, values in config.anova_groups.items():
         # Use a capturing group (...) around the valid options
         pattern = r"\b(" + "|".join(re.escape(v) for v in values) + r")\b"
-        df_[group] = df_["condition"].str.extract(pattern, expand=False)
+        df_[group] = df_["condition"].str.extract(pattern, flags=re.IGNORECASE, expand=False)
     # mask = pd.Series(True, index=firstlevel_contrasts_df.index)
     # for values in config.anova_groups.values():
     #     pattern = r"\b(?:" + "|".join(re.escape(v) for v in values) + r")\b"
